@@ -1,0 +1,39 @@
+name: SovereignCore CI Syntax Gate
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile-check all Python modules
+        run: |
+          python - << 'PY'
+          import os, py_compile, sys
+          errs = []
+          checked = 0
+          for root, _, files in os.walk("."):
+              if ".git" in root:
+                  continue
+              for f in files:
+                  if f.endswith(".py"):
+                      checked += 1
+                      p = os.path.join(root, f)
+                      try:
+                          py_compile.compile(p, doraise=True)
+                      except Exception as e:
+                          errs.append(f"{p}: {e}")
+          print(f"Checked {checked} Python files. Syntax errors: {len(errs)}")
+          for e in errs:
+              print("  ERROR:", e)
+          sys.exit(1 if errs else 0)
+          PY

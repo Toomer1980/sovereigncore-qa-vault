@@ -1,0 +1,10 @@
+# Oracle Systems LLC - Learning Curve Engine v2 (Iteration #117)
+- Published: 5/104 | Remaining: 51 Full, 48 Shorts
+- Telemetry: 358 YT views | 486 UTM clicks | 1 live Stripe sale(s) ($47.28 net)
+## Theme UCB1 Scores (Clicks + YouTube Engagement)
+- Financial_Windfall: 16.4161 (Trials: 4 | YT Views: 355 | UTM Clicks: 12)
+- Power_Sovereignty: 1.6816 (Trials: 1 | YT Views: 0 | UTM Clicks: 0)
+- Karmic_Destiny: 1.6615 (Trials: 1 | YT Views: 3 | UTM Clicks: 0)
+- Breakthrough_Shift: 1.0634 (Trials: 5 | YT Views: 0 | UTM Clicks: 0)
+- Next 4D Short: #13 Short_13_Abundance_Magnet (Financial_Windfall | C_CURIOSITY)
+- Next 4D Full : #02 Week_02_Silent_Abundance (Financial_Windfall | A_URGENCY)
