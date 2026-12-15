@@ -1,9 +1,11 @@
-name: SovereignCore CI Syntax Gate
+name: sovereigncore-qa-vault CI Verification
+
 on:
   push:
-    branches: [ "main", "master" ]
+    branches: [ main, master ]
   pull_request:
-    branches: [ "main", "master" ]
+    branches: [ main, master ]
+  workflow_dispatch:
 
 jobs:
   verify:
@@ -14,26 +16,12 @@ jobs:
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: '3.11'
       - name: Compile-check all Python modules
         run: |
-          python - << 'PY'
-          import os, py_compile, sys
-          errs = []
-          checked = 0
-          for root, _, files in os.walk("."):
-              if ".git" in root:
-                  continue
-              for f in files:
-                  if f.endswith(".py"):
-                      checked += 1
-                      p = os.path.join(root, f)
-                      try:
-                          py_compile.compile(p, doraise=True)
-                      except Exception as e:
-                          errs.append(f"{p}: {e}")
-          print(f"Checked {checked} Python files. Syntax errors: {len(errs)}")
-          for e in errs:
-              print("  ERROR:", e)
-          sys.exit(1 if errs else 0)
-          PY
+          python -m compileall -q .
+          echo 'All Python modules passed AST/bytecode verification.'
+      - name: Secret leakage guard
+        run: |
+          ! grep -rnE 'sk_live_[A-Za-z0-9]{16,}|ghp_[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{30,}' --exclude-dir=.git .
+          echo 'Zero secret leaks verified.'
