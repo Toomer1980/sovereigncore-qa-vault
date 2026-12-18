@@ -1,3 +1,4 @@
+_NO_WIN_FLAG = getattr(__import__('subprocess'), 'CREATE_NO_WINDOW', 0)
 import glob
 import json
 import os
@@ -65,7 +66,7 @@ ps_lines = [
 ]
 with open(ps_fp, "w", encoding="ascii", newline="\n") as f:
     f.write("\n".join(ps_lines) + "\n")
-subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ps_fp], check=False)
+subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ps_fp], check=False, creationflags=_NO_WIN_FLAG)
 
 tasks = json.load(open(snap_fp, encoding="utf-8-sig")) if os.path.exists(snap_fp) else []
 if isinstance(tasks, dict):

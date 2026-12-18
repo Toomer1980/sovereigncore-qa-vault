@@ -1,3 +1,4 @@
+_NO_WIN_FLAG = getattr(__import__('subprocess'), 'CREATE_NO_WINDOW', 0)
 import json
 import os
 import subprocess
@@ -22,7 +23,7 @@ cmds = [
     (["powercfg", "/setactive", "SCHEME_CURRENT"], "Apply Active Power Scheme"),
 ]
 for cmd, label in cmds:
-    r = subprocess.run(cmd, capture_output=True, text=True)
+    r = subprocess.run(cmd, capture_output=True, text=True, creationflags=_NO_WIN_FLAG)
     st = "OK" if r.returncode == 0 else f"WARN(rc={r.returncode})"
     print(f"  [{st}] {label}")
 
@@ -50,7 +51,7 @@ os.makedirs(os.path.dirname(reg_ps), exist_ok=True)
 with open(reg_ps, "w", encoding="ascii", newline="\n") as f:
     f.write("\n".join(ps_lines) + "\n")
 
-res = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", reg_ps], capture_output=True, text=True)
+res = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", reg_ps], capture_output=True, text=True, creationflags=_NO_WIN_FLAG)
 print(res.stdout.strip())
 if res.stderr.strip():
     print("  [PS STDERR]", res.stderr.strip()[:200])

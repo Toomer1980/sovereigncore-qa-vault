@@ -1,3 +1,4 @@
+_NO_WIN_FLAG = getattr(__import__('subprocess'), 'CREATE_NO_WINDOW', 0)
 import glob
 import json
 import math
@@ -51,7 +52,7 @@ ps_cmd = (
     "NextRun=(if($i.NextRunTime){$i.NextRunTime.ToString('yyyy-MM-dd HH:mm')}else{'N/A'}); "
     "Execute=$a.Execute; Args=$a.Arguments } } | ConvertTo-Json -Depth 3"
 )
-out = subprocess.check_output(["powershell", "-NoProfile", "-Command", ps_cmd], text=True).strip()
+out = subprocess.check_output(["powershell", "-NoProfile", "-Command", ps_cmd], text=True, creationflags=_NO_WIN_FLAG).strip()
 if out:
     items = json.loads(out)
     if isinstance(items, dict):

@@ -12,24 +12,25 @@ Part of the **Oracle Systems / SovereignCore** autonomous engineering portfolio 
 
 | Metric | Value |
 | :--- | :--- |
-| **Deduplicated Verified Files** | `49` (`27` Python / `19` PowerShell / `1` Linux-Bash / `2` Web-GLSL / `0` Android-Termux) |
+| **Deduplicated Verified Files** | `42` (`27` Python / `12` PowerShell / `1` Linux-Bash / `2` Web-GLSL / `0` Android-Termux) |
 | **Core Stack** | Python 3.11+, PowerShell 5.1, SQLite PRAGMA Integrity, GitHub Actions CI |
 | **Security Posture** | Automated pre-commit secret firewall (`.env`, API keys, tokens, and SQLite databases excluded by design) |
 | **Quality Gate** | 100% Python AST compile-verified + PowerShell AST verified + GitHub Actions CI |
-| **Last Verified Sync** | `2026-12-17 18:00:37 EST` |
+| **Last Verified Sync** | `2026-12-18 09:01:51 EST` |
 
 ## Key Python Modules
 
 - `src/python/audit_24h_schedule.py`
-- `src/python/audit_engine.py`
 - `src/python/audit_fixes_and_500.py`
 - `src/python/audit_launches_b2b.py`
 - `src/python/audit_tier2_b2b_schedule.py`
+- `src/python/audit_vault_thumbs_sheet.py`
 - `src/python/backup_off_onedrive.py`
 - `src/python/clean_git_hygiene.py`
 - `src/python/cleanup_ram_and_dupes.py`
 - `src/python/diag_gmail.py`
 - `src/python/disaster_recovery_vault.py`
+- `src/python/fix_all_15_audit_failures.py`
 - `src/python/fix_gmail.py`
 - `src/python/get_tunnel.py`
 - `src/python/harden_unattended_power_and_tasks.py`
@@ -44,13 +45,11 @@ Part of the **Oracle Systems / SovereignCore** autonomous engineering portfolio 
 - `src/python/register_tunnel.py`
 - `src/python/unattended_jan22_readiness_audit.py`
 - `src/python/unattended_readiness_audit.py`
-- `src/python/watchdog.py`
 - *...and 2 additional verified Python modules under `src/python/`.*
 
 ## PowerShell Automation Scripts
 
 - `scripts/powershell/Dump-TaskAudit.ps1`
-- `scripts/powershell/Register-WeeklyDigestAndAudit.ps1`
 - `scripts/powershell/Run-Watchdog.ps1`
 - `scripts/powershell/SovereignCore_Audit_Fixes_And_500.ps1`
 - `scripts/powershell/SovereignCore_DeepRecordMiner.ps1`
@@ -62,9 +61,6 @@ Part of the **Oracle Systems / SovereignCore** autonomous engineering portfolio 
 - `scripts/powershell/SovereignCore_Omnibus_Control_v5.ps1`
 - `scripts/powershell/SovereignCore_Omnibus_Control_v6.ps1`
 - `scripts/powershell/Watchdog-JobHunter.ps1`
-- `scripts/powershell/audit_revenue_gaps.ps1`
-- `scripts/powershell/daemon_watchdog.ps1`
-- *...and 4 additional PowerShell automation scripts under `scripts/powershell/`.*
 
 ## Web, Storefront & 4D/5D Shader Assets
 

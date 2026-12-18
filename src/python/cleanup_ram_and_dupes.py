@@ -1,3 +1,4 @@
+_NO_WIN_FLAG = getattr(__import__('subprocess'), 'CREATE_NO_WINDOW', 0)
 import json
 import os
 import re
@@ -17,7 +18,7 @@ def get_ram_stats():
         f"{D}pct = [math]::Round(({D}used / {D}tot) * 100, 1); "
         f"[PSCustomObject]@{{TotalMB={D}tot; UsedMB={D}used; FreeMB={D}free; UsedPct={D}pct}} | ConvertTo-Json"
     )
-    out = subprocess.check_output(["powershell", "-NoProfile", "-Command", ps], text=True)
+    out = subprocess.check_output(["powershell", "-NoProfile", "-Command", ps], text=True, creationflags=_NO_WIN_FLAG)
     return json.loads(out)
 
 
@@ -26,7 +27,7 @@ def get_top_procs():
         f"Get-Process | Sort-Object WorkingSet64 -Descending | Select-Object -First 10 "
         f"ProcessName, Id, @{{Name='MB';Expression={{[math]::Round({D}_.WorkingSet64/1MB,1)}}}} | ConvertTo-Json"
     )
-    out = subprocess.check_output(["powershell", "-NoProfile", "-Command", ps], text=True).strip()
+    out = subprocess.check_output(["powershell", "-NoProfile", "-Command", ps], text=True, creationflags=_NO_WIN_FLAG).strip()
     data = json.loads(out) if out else []
     return [data] if isinstance(data, dict) else data
 
@@ -36,7 +37,7 @@ def kill_duplicate_python_workers():
         f"Get-CimInstance Win32_Process -Filter \"Name='python.exe' OR Name='pythonw.exe'\" | "
         f"Select-Object ProcessId, Name, CommandLine, CreationDate | ConvertTo-Json"
     )
-    out = subprocess.check_output(["powershell", "-NoProfile", "-Command", ps], text=True).strip()
+    out = subprocess.check_output(["powershell", "-NoProfile", "-Command", ps], text=True, creationflags=_NO_WIN_FLAG).strip()
     if not out:
         return 0
     procs = json.loads(out)
@@ -86,7 +87,7 @@ def main():
         print("    No duplicate SovereignCore Python workers running.")
 
     # Check if Ollama is holding a model in RAM
-    ol = subprocess.run(["ollama", "ps"], capture_output=True, text=True)
+    ol = subprocess.run(["ollama", "ps"], capture_output=True, text=True, creationflags=_NO_WIN_FLAG)
     if ol.returncode == 0 and ol.stdout.strip():
         lines = [ln for ln in ol.stdout.strip().splitlines() if ln.strip()]
         print(f"\n  [OLLAMA LOADED MODELS] ({max(0, len(lines)-1)} active)")
