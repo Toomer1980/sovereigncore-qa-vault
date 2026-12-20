@@ -12,11 +12,11 @@ Part of the **Oracle Systems / SovereignCore** autonomous engineering portfolio 
 
 | Metric | Value |
 | :--- | :--- |
-| **Deduplicated Verified Files** | `42` (`27` Python / `12` PowerShell / `1` Linux-Bash / `2` Web-GLSL / `0` Android-Termux) |
+| **Deduplicated Verified Files** | `50` (`30` Python / `17` PowerShell / `1` Linux-Bash / `2` Web-GLSL / `0` Android-Termux) |
 | **Core Stack** | Python 3.11+, PowerShell 5.1, SQLite PRAGMA Integrity, GitHub Actions CI |
 | **Security Posture** | Automated pre-commit secret firewall (`.env`, API keys, tokens, and SQLite databases excluded by design) |
 | **Quality Gate** | 100% Python AST compile-verified + PowerShell AST verified + GitHub Actions CI |
-| **Last Verified Sync** | `2026-12-18 09:01:51 EST` |
+| **Last Verified Sync** | `2026-12-20 02:02:20 EST` |
 
 ## Key Python Modules
 
@@ -34,33 +34,37 @@ Part of the **Oracle Systems / SovereignCore** autonomous engineering portfolio 
 - `src/python/fix_gmail.py`
 - `src/python/get_tunnel.py`
 - `src/python/harden_unattended_power_and_tasks.py`
+- `src/python/job_engine.py`
 - `src/python/local_watchdog_8010.py`
 - `src/python/mine_toomer1980.py`
 - `src/python/monday_watchdog.py`
 - `src/python/patch_ipv4.py`
 - `src/python/patch_smtp.py`
+- `src/python/patch_smtp_ipv4.py`
 - `src/python/patch_store_hud_and_watchdog.py`
 - `src/python/prerender_unattended_batch.py`
 - `src/python/qa_deep_audit.py`
 - `src/python/register_tunnel.py`
-- `src/python/unattended_jan22_readiness_audit.py`
-- `src/python/unattended_readiness_audit.py`
-- *...and 2 additional verified Python modules under `src/python/`.*
+- *...and 5 additional verified Python modules under `src/python/`.*
 
 ## PowerShell Automation Scripts
 
+- `scripts/powershell/Deploy_Sovereign_Watchdog_And_Omnibus_v4.ps1`
 - `scripts/powershell/Dump-TaskAudit.ps1`
+- `scripts/powershell/Install_Sovereign_Omnibus_v2.ps1`
 - `scripts/powershell/Run-Watchdog.ps1`
+- `scripts/powershell/SovereignCore_Audit8of8_And_SmartATS_v16.ps1`
 - `scripts/powershell/SovereignCore_Audit_Fixes_And_500.ps1`
 - `scripts/powershell/SovereignCore_DeepRecordMiner.ps1`
 - `scripts/powershell/SovereignCore_JobHunter_Master.ps1`
+- `scripts/powershell/SovereignCore_Next20_Audit_Suite.ps1`
 - `scripts/powershell/SovereignCore_Omnibus_365.ps1`
 - `scripts/powershell/SovereignCore_Omnibus_Control.ps1`
 - `scripts/powershell/SovereignCore_Omnibus_Control_v3.ps1`
 - `scripts/powershell/SovereignCore_Omnibus_Control_v4.ps1`
 - `scripts/powershell/SovereignCore_Omnibus_Control_v5.ps1`
 - `scripts/powershell/SovereignCore_Omnibus_Control_v6.ps1`
-- `scripts/powershell/Watchdog-JobHunter.ps1`
+- *...and 2 additional PowerShell automation scripts under `scripts/powershell/`.*
 
 ## Web, Storefront & 4D/5D Shader Assets
 
